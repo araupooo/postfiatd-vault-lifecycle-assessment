@@ -1,0 +1,88 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/vault.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/vault.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=create-public result=ACCEPT vault-created
+case=create-private-domain result=ACCEPT vault-created
+case=create-domain-public-rejected result=REJECT temMALFORMED
+case=create-bad-policy result=REJECT temMALFORMED
+case=create-scale-mpt-rejected result=REJECT temMALFORMED
+case=create-pseudo-issuer-asset result=REJECT tecWRONG_ASSET
+case=create-frozen-asset result=REJECT tecFROZEN
+case=create-amendment-off result=REJECT featureMPTokensV1-disabled
+case=first-deposit-1to1 result=ACCEPT deposit shares=1000 assets_taken=1000
+case=second-deposit result=ACCEPT deposit shares=500 assets_taken=500
+case=deposit-wrong-asset result=REJECT tecWRONG_ASSET
+case=deposit-zero result=REJECT temBAD_AMOUNT
+case=deposit-insufficient result=REJECT tecINSUFFICIENT_FUNDS
+case=deposit-over-maximum result=REJECT tecLIMIT_EXCEEDED
+case=yield-accrues result=ACCEPT loss assets_total=1800 shares=1500
+case=deposit-at-higher-price result=ACCEPT deposit shares=100 assets_taken=120
+case=withdraw-partial result=ACCEPT withdraw assets=300
+case=withdraw-too-many-shares result=REJECT tecINSUFFICIENT_FUNDS
+case=loss-socialized result=ACCEPT loss assets_total=1460 shares=1350
+case=withdraw-after-loss result=ACCEPT withdraw assets=108
+case=clawback-by-issuer result=ACCEPT clawback assets=10 holder=alice
+case=clawback-unauthorized result=REJECT tecNO_PERMISSION
+case=delete-with-obligations result=REJECT tecHAS_OBLIGATIONS
+case=delete-non-owner result=REJECT tecNO_PERMISSION
+case=private-deposit-unauthorized result=REJECT tecNO_AUTH
+case=private-deposit-owner result=ACCEPT deposit shares=100 assets_taken=100
+case=precision-loss-tiny-deposit result=REJECT tecPRECISION_LOSS
+case=withdraw-illiquid result=REJECT tecINSUFFICIENT_FUNDS
+case=delete-empty-vault result=ACCEPT vault-deleted
+case=deposit-after-delete result=REJECT tecNO_ENTRY
+case=resource-exhaustion-100-depositors result=ACCEPT depositors=100 assets_total=1000 shares=1000
+case=account-delete-owner-modelled result=ACCEPT vault-pseudo-account-separate-from-owner-modelled
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=029354e90ff975af952d30588a3bf5bd716f15547cb42a956efed80d50c9604a actual=3f3d1571c219a5c766650a917db4cf44d89c94ed1f13f890f0e9d085d89f9560 result=ABORT before-regeneration
+result case=account-delete-owner-modelled final=ACCEPT vault-pseudo-account-separate-from-owner-modelled
+result case=clawback-by-issuer final=ACCEPT clawback assets=10 holder=alice
+result case=clawback-unauthorized final=REJECT tecNO_PERMISSION
+result case=create-amendment-off final=REJECT featureMPTokensV1-disabled
+result case=create-bad-policy final=REJECT temMALFORMED
+result case=create-domain-public-rejected final=REJECT temMALFORMED
+result case=create-frozen-asset final=REJECT tecFROZEN
+result case=create-private-domain final=ACCEPT vault-created
+result case=create-pseudo-issuer-asset final=REJECT tecWRONG_ASSET
+result case=create-public final=ACCEPT vault-created
+result case=create-scale-mpt-rejected final=REJECT temMALFORMED
+result case=delete-empty-vault final=ACCEPT vault-deleted
+result case=delete-non-owner final=REJECT tecNO_PERMISSION
+result case=delete-with-obligations final=REJECT tecHAS_OBLIGATIONS
+result case=deposit-after-delete final=REJECT tecNO_ENTRY
+result case=deposit-at-higher-price final=ACCEPT deposit shares=100 assets_taken=120
+result case=deposit-insufficient final=REJECT tecINSUFFICIENT_FUNDS
+result case=deposit-over-maximum final=REJECT tecLIMIT_EXCEEDED
+result case=deposit-wrong-asset final=REJECT tecWRONG_ASSET
+result case=deposit-zero final=REJECT temBAD_AMOUNT
+result case=first-deposit-1to1 final=ACCEPT deposit shares=1000 assets_taken=1000
+result case=loss-socialized final=ACCEPT loss assets_total=1460 shares=1350
+result case=manifest-tamper final=ABORT before-regeneration
+result case=precision-loss-tiny-deposit final=REJECT tecPRECISION_LOSS
+result case=private-deposit-owner final=ACCEPT deposit shares=100 assets_taken=100
+result case=private-deposit-unauthorized final=REJECT tecNO_AUTH
+result case=resource-exhaustion-100-depositors final=ACCEPT depositors=100 assets_total=1000 shares=1000
+result case=second-deposit final=ACCEPT deposit shares=500 assets_taken=500
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=withdraw-after-loss final=ACCEPT withdraw assets=108
+result case=withdraw-illiquid final=REJECT tecINSUFFICIENT_FUNDS
+result case=withdraw-partial final=ACCEPT withdraw assets=300
+result case=withdraw-too-many-shares final=REJECT tecINSUFFICIENT_FUNDS
+result case=yield-accrues final=ACCEPT loss assets_total=1800 shares=1500
+harness=PASS
+report.md: OK
+README.md: OK
+harness/vault.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
